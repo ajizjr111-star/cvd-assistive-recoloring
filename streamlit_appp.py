@@ -23,18 +23,6 @@ CVD_INFO = {
             [-0.011820, 0.042940, 0.968881],
         ], dtype=np.float32),
     },
-    "Protanopia": {
-        "keyword": "Protanopia · L-Cone (Red) Loss",
-        "short": "Missing long-wavelength (red) cones; deep reds darken and shift toward olive/brown.",
-        "accent": "#f43f5e",
-        "secondary": "#38bdf8",
-        "glow": "rgba(244, 63, 94, 0.32)",
-        "matrix": np.array([
-            [0.152286, 1.052583, -0.204868],
-            [0.114503, 0.786281, 0.099216],
-            [-0.003882, -0.048116, 1.051998],
-        ], dtype=np.float32),
-    },
     "Tritanopia": {
         "keyword": "Tritanopia · S-Cone (Blue) Shift",
         "short": "Missing short-wavelength (blue) cones; blue-yellow pairs shift toward cyan/rose.",
@@ -166,7 +154,7 @@ st.markdown(
         /* Keyword Glossary Strip */
         .kw-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 0.75rem;
             margin-bottom: 1.25rem;
             animation: fadeUp 0.5s ease-out both;
@@ -378,7 +366,7 @@ with col_c1:
 with col_c2:
     cvd_choice = st.selectbox(
         "CVD Type Keyword",
-        ["Deuteranopia", "Protanopia", "Tritanopia"],
+        ["Deuteranopia", "Tritanopia"],
     )
 with col_c3:
     layout_mode = st.radio(
@@ -403,17 +391,13 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Highlighted CVD & Architecture Keywords directly on the page
+# Highlighted CVD & Architecture Keywords directly on the page (Protanopia removed)
 st.markdown(
     """
     <div class="kw-grid">
         <div class="kw-card" style="border-left-color:#ef4444;">
             <span class="kw-tag" style="background:rgba(239,68,68,0.2); color:#fca5a5;">Keyword · Deuteranopia</span>
             <p class="kw-desc">Green M-cone deficiency; red and green elements shift toward similar olive/tan tones.</p>
-        </div>
-        <div class="kw-card" style="border-left-color:#f59e0b;">
-            <span class="kw-tag" style="background:rgba(245,158,11,0.2); color:#fcd34d;">Keyword · Protanopia</span>
-            <p class="kw-desc">Red L-cone deficiency; red tones lose brightness and merge with dark/olive shades.</p>
         </div>
         <div class="kw-card" style="border-left-color:#06b6d4;">
             <span class="kw-tag" style="background:rgba(6,182,212,0.2); color:#67e8f9;">Keyword · Tritanopia</span>
@@ -441,7 +425,6 @@ with st.spinner(f"Running {cvd_choice} U-Net inference..."):
     recolored_rgb = np.clip(np.transpose(recolored_chw, (1, 2, 0)), 0.0, 1.0)
     assisted_rgb = simulate_cvd(recolored_rgb, cvd_choice)
 
-# Unique feature: quantitative shift & contrast metrics
 recolor_shift = float(np.mean(np.abs(recolored_rgb - orig_rgb)) * 100.0)
 assisted_gain = float(np.mean(np.abs(assisted_rgb - unassisted_rgb)) * 100.0)
 orig_contrast = float(np.std(orig_rgb) * 100.0)

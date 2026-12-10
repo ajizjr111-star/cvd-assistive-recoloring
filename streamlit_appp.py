@@ -14,7 +14,7 @@ CVD_META = {
     "Deuteranopia": {
         "badge": "Green-Cone Deficiency (M-Cone)",
         "accent": "#2dd4bf",
-        "glow": "rgba(45, 212, 191, 0.28)",
+        "glow": "rgba(45, 212, 191, 0.25)",
         "matrix": np.array([
             [0.367322, 0.860646, -0.227968],
             [0.280085, 0.672501, 0.047413],
@@ -24,7 +24,7 @@ CVD_META = {
     "Protanopia": {
         "badge": "Red-Cone Deficiency (L-Cone)",
         "accent": "#fb7185",
-        "glow": "rgba(251, 113, 133, 0.28)",
+        "glow": "rgba(251, 113, 133, 0.25)",
         "matrix": np.array([
             [0.152286, 1.052583, -0.204868],
             [0.114503, 0.786281, 0.099216],
@@ -34,7 +34,7 @@ CVD_META = {
     "Tritanopia": {
         "badge": "Blue-Cone Deficiency (S-Cone)",
         "accent": "#60a5fa",
-        "glow": "rgba(96, 165, 250, 0.28)",
+        "glow": "rgba(96, 165, 250, 0.25)",
         "matrix": np.array([
             [1.255528, -0.076749, -0.178779],
             [-0.078411, 0.930809, 0.147602],
@@ -49,7 +49,7 @@ st.markdown(
         @keyframes fadeUp {
             from {
                 opacity: 0;
-                transform: translateY(16px);
+                transform: translateY(14px);
             }
             to {
                 opacity: 1;
@@ -58,12 +58,8 @@ st.markdown(
         }
 
         @keyframes auraShift {
-            0%, 100% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
 
         @keyframes pulseGlow {
@@ -72,11 +68,12 @@ st.markdown(
                 box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65);
             }
             50% {
-                transform: scale(1.25);
-                box-shadow: 0 0 12px 3px rgba(192, 132, 252, 0.45);
+                transform: scale(1.22);
+                box-shadow: 0 0 10px 2px rgba(192, 132, 252, 0.45);
             }
         }
 
+        /* Dark multi-color background */
         .stApp {
             background-color: #070b16;
             background-image:
@@ -84,23 +81,34 @@ st.markdown(
                 radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.20), transparent 38%),
                 radial-gradient(circle at 75% 82%, rgba(236, 72, 153, 0.16), transparent 40%),
                 radial-gradient(circle at 22% 85%, rgba(16, 185, 129, 0.14), transparent 38%);
-            color: #f1f5f9;
+            color: #f8fafc;
         }
 
-        .stApp, .stMarkdown, p, label, span, h1, h2, h3 {
-            color: #f1f5f9;
+        /* Match top Streamlit header to dark theme so Share/icons are legible */
+        header[data-testid="stHeader"] {
+            background: rgba(7, 11, 22, 0.85) !important;
+            backdrop-filter: blur(8px);
         }
 
+        header[data-testid="stHeader"] * {
+            color: #f8fafc !important;
+        }
+
+        .block-container {
+            padding-top: 2.2rem !important;
+            padding-bottom: 2.5rem !important;
+        }
+
+        /* Hero banner */
         .hero-banner {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(135deg, rgba(17, 24, 39, 0.92), rgba(30, 27, 75, 0.78));
-            border: 1px solid rgba(148, 163, 184, 0.22);
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.95), rgba(30, 27, 75, 0.85));
+            border: 1px solid rgba(148, 163, 184, 0.25);
             border-radius: 20px;
-            padding: 1.45rem 1.7rem;
-            margin: 0.4rem 0 1.25rem 0;
-            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.75);
-            animation: fadeUp 0.5s ease-out both;
+            padding: 1.4rem 1.7rem;
+            margin-bottom: 1.35rem;
+            animation: fadeUp 0.45s ease-out both;
         }
 
         .hero-banner::before {
@@ -120,9 +128,7 @@ st.markdown(
             font-weight: 750;
             margin: 0 0 0.3rem 0;
             letter-spacing: -0.02em;
-            background: linear-gradient(90deg, #ffffff 0%, #bae6fd 45%, #e9d5ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #ffffff;
         }
 
         .hero-sub {
@@ -138,9 +144,9 @@ st.markdown(
             margin-top: 0.85rem;
             padding: 0.35rem 0.85rem;
             border-radius: 999px;
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(148, 163, 184, 0.3);
-            font-size: 0.83rem;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            font-size: 0.84rem;
             font-weight: 600;
             color: #f8fafc;
         }
@@ -152,12 +158,22 @@ st.markdown(
             animation: pulseGlow 2.2s infinite ease-in-out;
         }
 
+        /* Field labels */
+        div[data-testid="stFileUploader"] label,
+        div[data-testid="stSelectbox"] label {
+            color: #e2e8f0 !important;
+            font-weight: 600 !important;
+            font-size: 0.92rem !important;
+        }
+
+        /* Distinct high-contrast dark upload dropzone */
         section[data-testid="stFileUploaderDropzone"] {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.92)) !important;
-            border: 1.5px dashed rgba(56, 189, 248, 0.55) !important;
+            background: linear-gradient(145deg, #111827, #0f172a) !important;
+            border: 1.5px dashed #38bdf8 !important;
             border-radius: 16px !important;
             padding: 1rem 1.2rem !important;
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+            color: #f8fafc !important;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
         }
 
         section[data-testid="stFileUploaderDropzone"]:hover {
@@ -166,31 +182,73 @@ st.markdown(
             box-shadow: 0 12px 26px -12px rgba(168, 85, 247, 0.45);
         }
 
-        div[data-testid="stSelectbox"] > div > div {
-            background-color: rgba(15, 23, 42, 0.88) !important;
-            border: 1px solid rgba(148, 163, 184, 0.32) !important;
-            border-radius: 12px !important;
-            color: #f8fafc !important;
+        section[data-testid="stFileUploaderDropzone"] * {
+            color: #e2e8f0 !important;
         }
 
-        div[data-testid="stVerticalBlock"] > div:has(> div[data-testid="stImage"]) {
-            background: linear-gradient(160deg, rgba(17, 24, 39, 0.92), rgba(15, 23, 42, 0.84));
-            border: 1px solid rgba(148, 163, 184, 0.2);
+        section[data-testid="stFileUploaderDropzone"] small,
+        section[data-testid="stFileUploaderDropzone"] span {
+            color: #cbd5e1 !important;
+        }
+
+        section[data-testid="stFileUploaderDropzone"] button {
+            background: linear-gradient(90deg, #0284c7, #7c3aed) !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+        }
+
+        /* Selectbox styling & crisp text */
+        div[data-testid="stSelectbox"] > div > div {
+            background-color: #111827 !important;
+            border: 1px solid rgba(148, 163, 184, 0.4) !important;
+            border-radius: 12px !important;
+            color: #ffffff !important;
+        }
+
+        div[data-testid="stSelectbox"] > div > div * {
+            color: #ffffff !important;
+        }
+
+        /* Panel cards */
+        .panel-card {
+            background: linear-gradient(160deg, rgba(17, 24, 39, 0.94), rgba(15, 23, 42, 0.88));
+            border: 1px solid rgba(148, 163, 184, 0.22);
             border-radius: 18px;
-            padding: 0.95rem;
-            box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.8);
+            padding: 0.95rem 1rem 1rem 1rem;
+            box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.85);
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
             animation: fadeUp 0.55s ease-out both;
+            height: 100%;
         }
 
-        div[data-testid="stVerticalBlock"] > div:has(> div[data-testid="stImage"]):hover {
-            transform: translateY(-5px);
+        .panel-card:hover {
+            transform: translateY(-4px);
             border-color: rgba(192, 132, 252, 0.65);
             box-shadow: 0 20px 36px -14px rgba(139, 92, 246, 0.35);
         }
 
+        .panel-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 0.2rem 0;
+        }
+
+        .panel-caption {
+            font-size: 0.84rem;
+            color: #94a3b8;
+            margin: 0 0 0.75rem 0;
+        }
+
         div[data-testid="stImage"] img {
             border-radius: 12px;
+        }
+
+        /* Download button */
+        div[data-testid="stDownloadButton"] {
+            margin-top: 1.35rem;
         }
 
         div[data-testid="stDownloadButton"] > button {
@@ -199,7 +257,7 @@ st.markdown(
             border: none !important;
             border-radius: 12px !important;
             font-weight: 600 !important;
-            padding: 0.55rem 1.15rem !important;
+            padding: 0.6rem 1.25rem !important;
             box-shadow: 0 10px 22px -10px rgba(6, 182, 212, 0.65) !important;
             transition: transform 0.2s ease, filter 0.2s ease !important;
         }
@@ -241,18 +299,21 @@ def load_session(cvd_type: str) -> ort.InferenceSession:
         providers=["CPUExecutionProvider"],
     )
 
-col_ctrl_1, col_ctrl_2 = st.columns([2, 1])
+# Controls first
+col_ctrl_1, col_ctrl_2 = st.columns([2, 1], gap="large")
 with col_ctrl_1:
     uploaded = st.file_uploader(
-        "Drop an image here or browse (defaults to sample Ishihara plate)",
+        "Upload Image",
         type=["png", "jpg", "jpeg", "webp"],
+        help="Leave blank to use the built-in sample Ishihara plate.",
     )
 with col_ctrl_2:
     cvd_choice = st.selectbox(
-        "Select Color Vision Deficiency",
+        "Color Vision Deficiency Mode",
         ["Deuteranopia", "Protanopia", "Tritanopia"],
     )
 
+# Hero banner directly above the 4-panel grid
 meta = CVD_META[cvd_choice]
 st.markdown(
     f"""
@@ -292,11 +353,13 @@ panels = [
 for idx, (col, (label, arr, caption)) in enumerate(zip(cols, panels)):
     with col:
         st.markdown(
-            f"<div style='animation-delay:{idx * 0.09}s;'>",
+            f"""
+            <div class="panel-card" style="animation-delay:{idx * 0.08}s;">
+                <div class="panel-title">{label}</div>
+                <div class="panel-caption">{caption}</div>
+            """,
             unsafe_allow_html=True,
         )
-        st.markdown(f"### {label}")
-        st.caption(caption)
         st.image((arr * 255).astype(np.uint8), use_container_width=True)
         st.markdown("</div>", unsafe_allow_html=True)
 

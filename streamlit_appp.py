@@ -13,7 +13,8 @@ st.set_page_config(
 CVD_META = {
     "Deuteranopia": {
         "badge": "Green-Cone Deficiency (M-Cone)",
-        "accent": "#0d9488",
+        "accent": "#2dd4bf",
+        "glow": "rgba(45, 212, 191, 0.28)",
         "matrix": np.array([
             [0.367322, 0.860646, -0.227968],
             [0.280085, 0.672501, 0.047413],
@@ -22,7 +23,8 @@ CVD_META = {
     },
     "Protanopia": {
         "badge": "Red-Cone Deficiency (L-Cone)",
-        "accent": "#e11d48",
+        "accent": "#fb7185",
+        "glow": "rgba(251, 113, 133, 0.28)",
         "matrix": np.array([
             [0.152286, 1.052583, -0.204868],
             [0.114503, 0.786281, 0.099216],
@@ -31,7 +33,8 @@ CVD_META = {
     },
     "Tritanopia": {
         "badge": "Blue-Cone Deficiency (S-Cone)",
-        "accent": "#2563eb",
+        "accent": "#60a5fa",
+        "glow": "rgba(96, 165, 250, 0.28)",
         "matrix": np.array([
             [1.255528, -0.076749, -0.178779],
             [-0.078411, 0.930809, 0.147602],
@@ -46,7 +49,7 @@ st.markdown(
         @keyframes fadeUp {
             from {
                 opacity: 0;
-                transform: translateY(14px);
+                transform: translateY(16px);
             }
             to {
                 opacity: 1;
@@ -54,25 +57,50 @@ st.markdown(
             }
         }
 
-        @keyframes pulseDot {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.25); opacity: 0.65; }
+        @keyframes auraShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65);
+            }
+            50% {
+                transform: scale(1.25);
+                box-shadow: 0 0 12px 3px rgba(192, 132, 252, 0.45);
+            }
         }
 
         .stApp {
-            background: radial-gradient(circle at top right, #eef2ff 0%, #f8fafc 45%, #f1f5f9 100%);
+            background-color: #070b16;
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(139, 92, 246, 0.22), transparent 36%),
+                radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.20), transparent 38%),
+                radial-gradient(circle at 75% 82%, rgba(236, 72, 153, 0.16), transparent 40%),
+                radial-gradient(circle at 22% 85%, rgba(16, 185, 129, 0.14), transparent 38%);
+            color: #f1f5f9;
+        }
+
+        .stApp, .stMarkdown, p, label, span, h1, h2, h3 {
+            color: #f1f5f9;
         }
 
         .hero-banner {
             position: relative;
             overflow: hidden;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 18px;
-            padding: 1.35rem 1.6rem;
-            margin-bottom: 1.2rem;
-            box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.14);
-            animation: fadeUp 0.45s ease-out both;
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.92), rgba(30, 27, 75, 0.78));
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 20px;
+            padding: 1.45rem 1.7rem;
+            margin: 0.4rem 0 1.25rem 0;
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.75);
+            animation: fadeUp 0.5s ease-out both;
         }
 
         .hero-banner::before {
@@ -82,62 +110,103 @@ st.markdown(
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6);
+            background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981, #06b6d4, #8b5cf6, #ec4899);
+            background-size: 220% 100%;
+            animation: auraShift 6s ease infinite;
         }
 
         .hero-title {
-            font-size: 1.65rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin: 0 0 0.25rem 0;
+            font-size: 1.7rem;
+            font-weight: 750;
+            margin: 0 0 0.3rem 0;
             letter-spacing: -0.02em;
+            background: linear-gradient(90deg, #ffffff 0%, #bae6fd 45%, #e9d5ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero-sub {
             font-size: 0.95rem;
-            color: #475569;
+            color: #cbd5e1;
             margin: 0;
         }
 
         .mode-pill {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            margin-top: 0.75rem;
-            padding: 0.3rem 0.75rem;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+            padding: 0.35rem 0.85rem;
             border-radius: 999px;
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            font-size: 0.82rem;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            font-size: 0.83rem;
             font-weight: 600;
-            color: #1e293b;
+            color: #f8fafc;
         }
 
         .mode-dot {
-            width: 8px;
-            height: 8px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
-            animation: pulseDot 2s infinite ease-in-out;
+            animation: pulseGlow 2.2s infinite ease-in-out;
+        }
+
+        section[data-testid="stFileUploaderDropzone"] {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.92)) !important;
+            border: 1.5px dashed rgba(56, 189, 248, 0.55) !important;
+            border-radius: 16px !important;
+            padding: 1rem 1.2rem !important;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+        }
+
+        section[data-testid="stFileUploaderDropzone"]:hover {
+            transform: translateY(-2px);
+            border-color: #c084fc !important;
+            box-shadow: 0 12px 26px -12px rgba(168, 85, 247, 0.45);
+        }
+
+        div[data-testid="stSelectbox"] > div > div {
+            background-color: rgba(15, 23, 42, 0.88) !important;
+            border: 1px solid rgba(148, 163, 184, 0.32) !important;
+            border-radius: 12px !important;
+            color: #f8fafc !important;
         }
 
         div[data-testid="stVerticalBlock"] > div:has(> div[data-testid="stImage"]) {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 0.9rem;
-            box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.16);
+            background: linear-gradient(160deg, rgba(17, 24, 39, 0.92), rgba(15, 23, 42, 0.84));
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 18px;
+            padding: 0.95rem;
+            box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.8);
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
             animation: fadeUp 0.55s ease-out both;
         }
 
         div[data-testid="stVerticalBlock"] > div:has(> div[data-testid="stImage"]):hover {
-            transform: translateY(-4px);
-            border-color: #94a3b8;
-            box-shadow: 0 16px 28px -14px rgba(15, 23, 42, 0.22);
+            transform: translateY(-5px);
+            border-color: rgba(192, 132, 252, 0.65);
+            box-shadow: 0 20px 36px -14px rgba(139, 92, 246, 0.35);
         }
 
         div[data-testid="stImage"] img {
-            border-radius: 10px;
+            border-radius: 12px;
+        }
+
+        div[data-testid="stDownloadButton"] > button {
+            background: linear-gradient(90deg, #7c3aed, #06b6d4) !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 12px !important;
+            font-weight: 600 !important;
+            padding: 0.55rem 1.15rem !important;
+            box-shadow: 0 10px 22px -10px rgba(6, 182, 212, 0.65) !important;
+            transition: transform 0.2s ease, filter 0.2s ease !important;
+        }
+
+        div[data-testid="stDownloadButton"] > button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
         }
     </style>
     """,
@@ -175,7 +244,7 @@ def load_session(cvd_type: str) -> ort.InferenceSession:
 col_ctrl_1, col_ctrl_2 = st.columns([2, 1])
 with col_ctrl_1:
     uploaded = st.file_uploader(
-        "Upload an image (or leave blank to use sample Ishihara plate)",
+        "Drop an image here or browse (defaults to sample Ishihara plate)",
         type=["png", "jpg", "jpeg", "webp"],
     )
 with col_ctrl_2:
@@ -187,7 +256,7 @@ with col_ctrl_2:
 meta = CVD_META[cvd_choice]
 st.markdown(
     f"""
-    <div class="hero-banner">
+    <div class="hero-banner" style="box-shadow: 0 20px 42px -18px {meta['glow']};">
         <h1 class="hero-title">Assistive Deep Learning Image Recoloring (U-Net)</h1>
         <p class="hero-sub">ONNX U-Net inference paired with Machado linear-RGB CVD simulation</p>
         <div class="mode-pill">
@@ -223,7 +292,7 @@ panels = [
 for idx, (col, (label, arr, caption)) in enumerate(zip(cols, panels)):
     with col:
         st.markdown(
-            f"<div style='animation-delay:{idx * 0.08}s;'>",
+            f"<div style='animation-delay:{idx * 0.09}s;'>",
             unsafe_allow_html=True,
         )
         st.markdown(f"### {label}")
